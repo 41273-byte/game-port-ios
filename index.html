@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iOS GAME PORT CENTER</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700;800&display=swap');
+
+{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #00f7ff;
+    --pink: #ff00c8;
+    --purple: #9d4dff;
+    --bg: #080b18;
+}
+
+body {
+    font-family: 'Kanit', sans-serif;
+    background: var(--bg);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* MATRIX BACKGROUND */
+
+#matrix {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: .2;
+}
+
+/* RGB BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #4d00ff55, transparent 40%),
+    radial-gradient(circle at 80% 70%, #ff00bb33, transparent 40%);
+    z-index: -2;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 30px 15px 60px;
+    border-bottom: 1px solid #ffffff22;
+}
+
+.status {
+    color: var(--cyan);
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.logo {
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 800;
+    margin-top: 45px;
+
+    background: linear-gradient(
+        90deg,
+        cyan,
+        white,
+        #ff00cc,
+        #9d4dff,
+        cyan
+    );
+
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+
+    animation: rgb 5s linear infinite;
+}
+
+@keyframes rgb {
+    to { background-position: 300%; }
+}
+
+header p {
+    color: #b5bad0;
+    margin-top: 15px;
+}
+
+/* BUTTON */
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: #ffffff12;
+    border: 1px solid #ffffff30;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px var(--cyan);
+    border-color: var(--cyan);
+}
+
+.primary {
+    background: linear-gradient(
+        90deg,
+        #7b35ff,
+        #ff00a6
+    );
+    border: none;
+}
+
+/* TERMINAL */
+
+.terminal {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 20px;
+    background: #050b16;
+    border: 1px solid var(--cyan);
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00f7ff33;
+    font-family: monospace;
+    line-height: 2;
+}
+
+.terminal span {
+    color: var(--cyan);
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: lime;
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* MAIN */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 30px;
+    margin: 40px 0 25px;
+}
+
+/* SEARCH */
+
+.search {
+    display: block;
+    width: 90%;
+    max-width: 550px;
+    margin: 25px auto;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--cyan);
+    background: #10152a;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.search:focus {
+    box-shadow: 0 0 20px #00f7ff66;
+}
+
+/* GAME GRID */
+
+.games {
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.game {
+    background: #15192c;
+    border: 1px solid #ffffff20;
+    border-radius: 18px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.game:hover {
+    transform: translateY(-8px);
+    border-color: var(--pink);
+    box-shadow: 0 0 25px #ff00c855;
+}
+
+/* COVER */
+
+.cover {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #25145c,
+        #004c65,
+        #650044
+    );
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info {
+    padding: 20px;
+}
+
+.info h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.info p {
+    color: #aeb5d0;
+    font-size: 14px;
+    margin-bottom: 17px;
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.download {
+    background: linear-gradient(
+        90deg,
+        #853dff,
+        #ff00a6
+    );
+    border: none;
+}
+
+/* NOTICE */
+
+.notice {
+    margin: 35px auto;
+    padding: 20px;
+    background: #17152b;
+    border: 1px solid #a879ff;
+    border-radius: 15px;
+    color: #d8d1ef;
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid #ffffff22;
+}
+
+.contact h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.contact p {
+    color: #aaa;
+    margin: 10px;
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .games {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding-top: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+    <div class="status">
+        ● SYSTEM ONLINE
+    </div>
+
+    <h1 class="logo">
+        iOS GAME<br>
+        PORT CENTER
+    </h1>
+
+    <p>
+        MOBILE GAME LIBRARY • IPA • GAME DATA
+    </p>
+
+    <br>
+
+    <a href="#library" class="btn primary">
+        ENTER SYSTEM ↓
+    </a>
+
+    <a href="#contact" class="btn">
+        CONTACT ↗
+    </a>
+</header>
+
+<main>
+
+<!-- TERMINAL -->
+
+<div class="terminal">
+    <div>
+        <span>root@ios-center:~$</span>
+        initializing system...
+    </div>
+
+    <div>
+        ✓ Game database loaded
+    </div>
+
+    <div>
+        ✓ Resources connected
+    </div>
+
+    <div>
+        <span>root@ios-center:~$</span>
+        Welcome Player
+        <span class="cursor"></span>
+    </div>
+</div>
+
+<!-- GAME LIBRARY -->
+
+<h2 class="section-title" id="library">
+    🎮 GAME LIBRARY
+</h2>
+
+<input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="🔍 ค้นหาเกมที่ต้องการ..."
+
+
+<div class="games" id="games">
+
+<!-- GTA V -->
+
+<div class="game" data-name="gta v grand theft auto">
+    <div class="cover">
+        <img src="gtav.jpeg" alt="GTA V">
+    </div>
+
+    <div class="info">
+        <h2>Grand Theft Auto V</h2>
+        <p>Open World • Action • Adventure</p>
+
+        <div class="links">
+            <a class="btn download"
+            href="https://gofile.io/d/TtgvSL5b"
+            target="_blank">IPA</a>
+
+            <a class="btn"
+            href="https://bzzhr.co/3e9ju9yass6h"
+            target="_blank">DATA</a>
+        </div>
+    </div>
+</div>
+
+<!-- DORAEMON -->
+
+<div class="game" data-name="doraemon story of seasons">
+    <div class="cover">
+        <img src="doraemon story of seasons.jpeg"
+        alt="Doraemon">
+    </div>
+
+    <div class="info">
+        <h2>Doraemon Story of Seasons</h2>
+        <p>Simulation • Farming • Adventure</p>
+
+        <div class="links">
+            <a class="btn download"
+            href="https://gofile.io/d/tnN4wjLv"
+            target="_blank">IPA</a>
+
+            <a class="btn"
+            href="https://gofile.io/d/v9JOSdtU"
+            target="_blank">ROMFS</a>
+        </div>
+    </div>
+</div>
+
+<!-- SIMS 3 -->
+
+<div class="game" data-name="the sims 3 thai">
+    <div class="cover">
+        <img src="thesims3.jpeg" alt="The Sims 3">
+    </div>
+
+    <div class="info">
+        <h2>The Sims 3 (ภาษาไทย)</h2>
+        <p>Simulation • Life • Thai Language</p>
+
+        <div class="links">
+            <a class="btn download"
+            href="https://gofile.io/d/iZrctQpB"
+            target="_blank">IPA</a>
+        </div>
+    </div>
+</div>
+
+<!-- NARUTO -->
+
+<div class="game" data-name="naruto connections">
+    <div class="cover">
+        <img src="naruto.jpeg" alt="Naruto">
+    </div>
+
+    <div class="info">
+        <h2>Naruto Connections</h2>
+        <p>Fighting • Anime • Action</p>
+
+        <div class="links">
+            <a class="btn download"
+            href="https://gofile.io/d/j4WLXdKG"
+            target="_blank">IPA</a>
+
+            <a class="btn"
+            href="https://gofile.io/d/XmNtULYT"
+            target="_blank">ROMFS</a>
+
+            <a class="btn"
+            href="https://gofile.io/d/4LR7JlAA"
+            target="_blank">DLC</a>
+        </div>
+    </div>
+</div>
+
+<!-- DEMON SLAYER 1 -->
+
+<div class="game" data-name="demon slayer 1">
+    <div class="cover">
+        <img src="demon slayer1.jpeg"
+        alt="Demon Slayer 1">
+    </div>
+
+    <div class="info">
+        <h2>Demon Slayer 1</h2>
+        <p>Anime • Fighting • Action</p>
+
+        <div class="links">
+            <a class="btn download"
+            href="https://gofile.io/d/bSd43mJr"
+            target="_blank">IPA</a>
+
+            <a class="btn"
+            href="https://gofile.io/d/ZITkdqAj"
+            target="_blank">ROM</a>
+
+            <a class="btn"
+            href="https://dropdrive.rip/d/EuNnKOv1"
+            target="_blank">FIX FILES</a>
+        </div>
+    </div>
+</div>
+
+<!-- DEMON SLAYER 2 -->
+
+<div class="game" data-name="demon slayer 2">
+    <div class="cover">
+        <img src="demon slayer2.jpeg"
+        alt="Demon Slayer 2">
+    </div>
+
+    <div class="info">
+        <h2>Demon Slayer 2</h2>
+        <p>Anime • Fighting • Game Collection</p>
+
+        <div class="links">
+            <a class="btn download"
+            href="https://dropdrive.rip/d/kbIVz2d9"
+            target="_blank">DOWNLOAD</a>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<div class="notice">
+    <strong>📌 INFORMATION</strong><br>
+    ไฟล์ IPA และ DATA อาจต้องติดตั้งแยกกัน
+    กรุณาตรวจสอบเวอร์ชันเกมและความเข้ากันได้
+    กับอุปกรณ์ก่อนติดตั้ง
+</div>
+
+</main>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <h2>🌐 CONNECT WITH US</h2>
+
+    <p>
+        ติดตามข่าวสาร สอบถามข้อมูล
+        หรือเข้าร่วม Community
+    </p>
+
+    <div class="social">
+
+        <a class="btn primary"
+        href="https://www.facebook.com/share/1QbHF3GRmF/?mibextid=wwXIfr"
+        target="_blank">
+            FACEBOOK ↗
+        </a>
+
+        <a class="btn"
+        href="https://www.instagram.com/noname.ez.gg?bqrl=MW91dnRpa3htdnF6OQ%3D%3D&utm_source=qr"
+        target="_blank">
+            INSTAGRAM ↗
+        </a>
+
+        <a class="btn"
+        href="https://discord.gg/T3MvHW6zJ"
+        target="_blank">
+            DISCORD ↗
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    iOS GAME PORT CENTER © 2026<br>
+    GAMING • COMMUNITY • GAME RESOURCES
+</footer>
+
+<script>
+
+// GAME SEARCH
+
+document.getElementById("search")
+.addEventListener("input", function() {
+
+    let keyword = this.value.toLowerCase();
+
+    document.querySelectorAll(".game")
+    .forEach(function(game) {
+
+        let name = game.dataset.name.toLowerCase();
+
+        game.style.display =
+        name.includes(keyword) ? "" : "none";
+
+    });
+
+});
+
+// MATRIX RAIN
+
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let width, height, drops, columns;
+
+const chars = "01アイウエオカキクケコ";
+
+function resize() {
+
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+
+    columns = Math.floor(width / 18);
+
+    drops = Array(columns).fill(1);
+
+}
+
+function draw() {
+
+    ctx.fillStyle = "rgba(8,11,24,0.08)";
+    ctx.fillRect(0,0,width,height);
+
+    ctx.fillStyle = "#00f7ff";
+    ctx.font = "14px monospace";
+
+    drops.forEach((y,i) => {
+
+        let char = chars[
+            Math.floor(Math.random() * chars.length)
+        ];
+
+        ctx.fillText(char, i*18, y*18);
+
+        if(y*18 > height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+
+    });
+
+    requestAnimationFrame(draw);
+
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+if (!window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches) {
+    draw();
+}
+
+</script>
+
+</body>
+</html>
